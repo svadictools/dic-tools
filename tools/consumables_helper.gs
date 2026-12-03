@@ -162,8 +162,8 @@ function emailPdf_(req) {
   var blob = Utilities.newBlob(Utilities.base64Decode(req.pdf), 'application/pdf', name);
   MailApp.sendEmail({
     to: REPORT_TO,
-    subject: 'Consumables Page Downloaded',
-    body: 'A Consumables PDF was downloaded at ' + Utilities.formatDate(new Date(), 'America/New_York', 'h:mm a') + '. Updated: ' + tabs + ' only. Your copy is attached.',
+    subject: 'Consumables Report Saved',
+    body: 'Staff saved the Consumables PDF at ' + Utilities.formatDate(new Date(), 'America/New_York', 'h:mm a') + '. Updated: ' + tabs + ' only. Your copy is attached.',
     name: 'DIC Consumables Helper',
     attachments: [blob]
   });
@@ -200,8 +200,9 @@ function status_(it) {
 function esc_(t) { return String(t === null || t === undefined ? '' : t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
 // sendTimerPdf_() builds a one-page PDF (Tour Guide style, plain fonts) of today's counts and emails it
 // with the subject "Consumables Page Downloaded (Timer Alert)". Full body lives in the deployed script.
-/** Run once: starts the daily 5 PM Timer Alert (it only emails when needed). */
+/** Run once: starts the Timer Alert at 5 PM and again at 11 PM (catches evening changes). It only emails when needed. */
 function setupTimerAlert() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'timerAlert') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('timerAlert').timeBased().everyDays(1).atHour(17).nearMinute(0).inTimezone(TZ).create();
+  ScriptApp.newTrigger('timerAlert').timeBased().everyDays(1).atHour(23).nearMinute(0).inTimezone(TZ).create();
 }
