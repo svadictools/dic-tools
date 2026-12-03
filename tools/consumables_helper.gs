@@ -163,12 +163,24 @@ function emailPdf_(req) {
   MailApp.sendEmail({
     to: REPORT_TO,
     subject: 'Consumables Report Saved',
-    body: 'Staff saved the Consumables PDF at ' + Utilities.formatDate(new Date(), 'America/New_York', 'h:mm a') + '. Updated: ' + tabs + ' only. Your copy is attached.',
+    body: emailBody_(req, tabs),
     name: 'DIC Consumables Helper',
     attachments: [blob]
   });
   PropertiesService.getScriptProperties().setProperty('lastPdf', new Date().toISOString());
   return { ok: true };
+}
+
+/** Plain summary for Stephen: what changed, what is needed, and links to review. */
+var PAGE_URL = 'https://svadictools.github.io/dic-tools/consumables/';
+function emailBody_(req, tabs) {
+  var when = Utilities.formatDate(new Date(), 'America/New_York', 'EEE, MMM d \'at\' h:mm a');
+  return 'Staff saved the Consumables report on ' + when + '.\n\n' +
+    'What changed (' + tabs + '): ' + String(req.changed || 'No new counts') + '\n\n' +
+    'What is needed: ' + String(req.needed || 'Nothing to order right now') + '\n\n' +
+    'Review the page: ' + PAGE_URL + '\n' +
+    'Change log (Consumables Count tab): https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit\n\n' +
+    'The PDF is attached.';
 }
 
 /** Run once from the editor so Google asks to allow sending email. Sends nothing. */
