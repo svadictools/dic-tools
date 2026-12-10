@@ -11,7 +11,7 @@ Owner: Stephen Alvarado, DIC Manager. Make only the changes he asks for, and sho
 
 ## Locked: do not undo
 - **No Claude or ChatGPT pages.** Every button opens a page on this GitHub site (or a Google page). Never link to claude.ai or chatgpt.com.
-- **One page per tool.** booking/, classroom/, schedule/, calculator/, pricechart/, consumables/, dashboard/, downloads/ each have a small index.html that loads the main index.html. Old "#name" links forward to these pages. Edit only the main index.html.
+- **One page per tool.** booking/, bookings/, classroom/, schedule/, calculator/, pricechart/, consumables/, dashboard/, downloads/ each have a small index.html that loads the main index.html. Old "#name" links forward to these pages. Edit only the main index.html.
 - **Prices.** The Price Chart is the master price list. The Calculator reads its prices from the Price Chart (`dicPrices()`). Never type prices into the Calculator.
   - Bond: "Universal Bond (36″ roll)", $0.66 / linear ft.
   - Plotter heading: "36″ & 44″ rolls".
@@ -28,8 +28,9 @@ Owner: Stephen Alvarado, DIC Manager. Make only the changes he asks for, and sho
 - **Status bar + footer (approved Dec 3 2026, locked).** Each page's status bar (Save PDF, Last updated, etc.) is white with black type (no line on top, and no small label or Accessibility link above the status line), stays pinned to the bottom of the screen while scrolling, and rests just above the black DIC footer at the end of the page (computer and phone).
   - Black footer (`.dicfoot`, built by script `a11y-js` in every page): white SVA seal (72px computer, 58px phone, spins like the header seal, links home), "DIC TOOLS" + "Digital Imaging Center", a Menu button whose links (Workshop Booking, Classroom Lookup, Student Workers, Calculator, Price Chart, DIC Downloads) slide in when opened, and a round accessibility symbol button (72px computer, 58px phone) where "ADA" slides out on hover/keyboard focus and opens the accessibility notice. Contact row: Visit / Call / Email, plus "Created and managed by DIC Manager". Staff tools never appear in the footer.
   - Must pass the accessibility test with the menu open and closed; hidden menu links are skipped by the keyboard; Esc closes the menu; no motion for reduced-motion.
-- **Home page.** 4 aligned columns: Workshops & Classes (Workshop Booking, Classroom Lookup), Print Studio (Calculator, Price Chart), Staff (Student Workers, Consumables, Workshop Dashboard), DIC Downloads.
+- **Home page.** 4 aligned columns: Workshops & Classes (Workshop Booking, View Bookings, Classroom Lookup), Print Studio (Calculator, Price Chart), Staff (Student Workers, Consumables, Workshop Dashboard), DIC Downloads.
   - 2 columns on tablet, 1 on phone.
+- **View Bookings (bookings/, card 02 under Workshop Booking, approved Dec 10 2026, locked).** "Booked workshop schedules overview, subject to change." Classroom Lookup style: Workshops / Personal Time tabs with counts, This week / Next week, search (name, workshop or time), day buttons, time rows. Roster cards (design C): black band (type group + time), big headcount, workshop name, numbered list of people. Shows only booked times (open slots never show) and only first name + last initial; never emails, IDs or full last names. Ended bookings drop off. Live from the workshop booking calendar through the DIC Student Worker Schedule helper (`?type=bookings&days=14`, read-only, cached 5 min). Never edit the booking script or calendar. Card numbers after it shift by one (Downloads 09, admin 10).
 - **Student Worker Schedule.** Reads the Student Workers Google Calendar live through the DIC helper script. Do not type in shifts by hand.
   - First names only. Never show last names.
   - Department: DIC.
