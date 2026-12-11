@@ -10,9 +10,10 @@ const jobs=[
  {src:'docs/src/tour-guides.html',only:'lb',out:'docs/DIC_Labs_Studios_Tour_Guide.pdf'},
  {src:'docs/src/copier-registration.html',out:'docs/Copier_Registration.pdf'},
  {src:'docs/src/dic-studio-guide.html',out:'docs/DIC_Studio_Guide.pdf'},
- {src:'docs/src/booklet-guide.html',out:'docs/Booklet_Guide.pdf'}];
+ {src:'docs/src/booklet-guide.html',out:'docs/Booklet_Guide.pdf'},
+ {src:'docs/src/riso-handbook.html',out:'docs/Riso_Handbook.pdf'}];
 // The page-turn Booklet Guide page (docs/booklet/) is a copy of its source, made here so there is only one source.
-require('fs').mkdirSync(path.join(root,'docs/booklet'),{recursive:true});require('fs').copyFileSync(path.join(root,'docs/src/booklet-guide.html'),path.join(root,'docs/booklet/index.html'));
+[['booklet-guide','booklet'],['riso-handbook','riso']].forEach(([f,d])=>{require('fs').mkdirSync(path.join(root,'docs',d),{recursive:true});require('fs').copyFileSync(path.join(root,'docs/src',f+'.html'),path.join(root,'docs',d,'index.html'));});
 (async()=>{const b=await chromium.launch();
  for(const j of jobs.filter(j=>!ONLY||j.out.includes(ONLY))){const p=await b.newPage();await p.goto('file://'+path.join(root,j.src));
   await p.evaluate(o=>{document.body.className=document.body.className||'dA';if(o){document.querySelectorAll('.guide').forEach(g=>{if(g.id!==o)g.remove();else g.classList.add('on');});}document.querySelectorAll('.top').forEach(e=>e.remove());},j.only||null);
