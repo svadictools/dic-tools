@@ -23,6 +23,8 @@ function doPost(e) {
       res = { ok: false, error: 'password' };
     } else if (req.action === 'check') {
       res = { ok: true }; // staff login check for the DIC Tools site (password is checked here, never in the page)
+    } else if (req.action === 'history') {
+      res = { ok: true, log: history_() }; // Version history on the DIC Tools site (read-only)
     } else if (req.action === 'get') {
       res = { ok: true, items: read_() };
     } else if (req.action === 'save') {
@@ -219,4 +221,28 @@ function setupTimerAlert() {
   ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'timerAlert') ScriptApp.deleteTrigger(t); });
   ScriptApp.newTrigger('timerAlert').timeBased().everyDays(1).atHour(17).nearMinute(0).inTimezone(TZ).create();
   ScriptApp.newTrigger('timerAlert').timeBased().everyDays(1).atHour(23).nearMinute(0).inTimezone(TZ).create();
+}
+
+/* ---------- Version history (added Dec 11 2026; deployed Version 10) ----------
+ * Read-only: turns the hidden "Consumables Count" tab into a list of changes
+ * ({t, id, f, from, to}) for the Saved versions pop-up. Never edits anything. Newest 1500.
+ */
+function history_() {
+  var t = book_().getSheetByName(COUNT_TAB);
+  if (!t || t.getLastRow() < 2) return [];
+  var first = Math.max(2, t.getLastRow() - 1499);
+  var rows = t.getRange(first, 1, t.getLastRow() - first + 1, 7).getDisplayValues();
+  var ids = {};
+  read_().forEach(function (it) { ids[(SECTIONS[it.category] || it.category) + '|' + it.name + (it.subtitle ? ' (' + it.subtitle + ')' : '')] = it.id; });
+  var FIELD = { 'Count': 'haveNow', 'Target': 'wantToKeep', 'Low-stock alert': 'reorderAt' };
+  function val(x) { x = String(x).trim(); if (x === '' || x === 'blank') return null; var n = Number(x); return isNaN(n) ? x : n; }
+  var out = [];
+  rows.forEach(function (r) {
+    var f = FIELD[r[4]], id = ids[r[2] + '|' + r[3]];
+    if (!f || !id) return;
+    var d = new Date(r[0] + ' ' + r[1]);
+    if (isNaN(d)) return;
+    out.push({ t: Utilities.formatDate(d, 'America/New_York', "yyyy-MM-dd'T'HH:mm:ssXXX"), id: id, f: f, from: val(r[5]), to: val(r[6]) });
+  });
+  return out;
 }
