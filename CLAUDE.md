@@ -17,6 +17,7 @@ Owner: Stephen Alvarado, DIC Manager. Make only the changes he asks for, and sho
   - Plotter heading: "36″ & 44″ rolls".
 - **Staff tools (approved Dec 10 2026).** Student Workers, Classroom Lookup, View Bookings, Consumables and the Workshop Dashboard (plus the hidden CSV Converter) need the admin password.
   - One staff login: entering the admin password once (at the Staff tab or on any staff page) unlocks every staff tool in that browser tab. The login is kept in sessionStorage (dic_staff) and ends when the tab is closed or when the person leaves DIC Tools and comes back by typing the address or opening a link (script `hub-switch-js`; `dicGo` and same-site link clicks mark internal moves). A staff page opened in a new tab or straight from a link always asks for the password. Locked pages stay hidden and load nothing until the password is right.
+  - The password is never checked in the page and no password or fingerprint of it is stored in the site: the login form asks the DIC Consumables Helper (POST {key, action:'check'}), which checks it on Google's side. The other helpers check it again before returning anything. If Google can't be reached, the form says so.
   - Each card shows the small 12px lock icon in its lower-right corner.
   - In every dotted menu, every staff tool row shows the same 12px lock icon on the right side of the row.
   - Workshop Dashboard: the correct password opens the black-and-white Workshop Dashboard design on the same page (no new tab, no Google page). Never swap in the older Google dashboard design.

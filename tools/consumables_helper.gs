@@ -21,6 +21,8 @@ function doPost(e) {
     var req = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (!okKey_(req.key)) {
       res = { ok: false, error: 'password' };
+    } else if (req.action === 'check') {
+      res = { ok: true }; // staff login check for the DIC Tools site (password is checked here, never in the page)
     } else if (req.action === 'get') {
       res = { ok: true, items: read_() };
     } else if (req.action === 'save') {
