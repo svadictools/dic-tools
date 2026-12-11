@@ -706,7 +706,7 @@ var CLASSROOM_HTML="<!doctype html><html><head><style id=\"a11y\">\n/* Accessibi
     booking:{cls:'bkmode',title:'Workshop Booking',foot:foot('Workshops are hosted by DIC Print Studio staff.','Workshop Booking'),credit:'The workshop booking system is created and managed by Stephen Alvarado, Manager of the DIC.'},
     classroom:{cls:'clmode',title:'Classroom Lookup',foot:foot('Classroom Lookup','Updated Oct 2, 2026'),credit:crHub},
     schedule:{cls:'scmode',title:'Student Workers',foot:foot('Student Worker Schedule','Live schedule'),credit:crHub},
-    bookings:{cls:'vbmode',title:'View Bookings',foot:foot('View Bookings','Live bookings'),credit:crHub}
+    bookings:{cls:'vbmode',title:'View Bookings',foot:foot('View Bookings','Live Bookings as of 12/10/26 to present'),credit:crHub}
   };
   function fit(){try{var d=fr.contentDocument;if(!d||!d.body)return;fr.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px';}catch(e){}}
   function loadFrame(){if(loaded)return;loaded=true;fr.addEventListener('load',function(){fit();try{var d=fr.contentDocument;if(window.ResizeObserver){new ResizeObserver(fit).observe(d.body);}d.addEventListener('click',function(){setTimeout(fit,50)});d.addEventListener('input',function(){setTimeout(fit,50)});}catch(e){}setTimeout(fit,400);setTimeout(fit,1500);});fr.srcdoc=CLASSROOM_HTML;}
