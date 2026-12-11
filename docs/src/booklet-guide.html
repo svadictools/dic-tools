@@ -29,7 +29,20 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);min-height:10
 .top .dl svg{display:block}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#000;color:#fff;font:600 13px/1.3 var(--body);padding:11px 16px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:30;max-width:90vw}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:700px){.top{gap:8px}.top b{display:none}.top .where{min-width:0;font-size:12px}.top select{flex:1 1 100%;order:5}.top a.dl span{display:none}.top a.dl{padding:7px 9px}}
+@media (max-width:700px){.top{gap:8px}.top b{display:none}.top button{min-width:0}.top .where{min-width:0;flex:1;font-size:12px}.top select{flex:1 1 100%;order:5;width:auto;margin-left:0}.top a.dl span{display:none}.top a.dl{width:44px;padding:0}}
+/* embed: shown inside the DIC Tools site page (booklet/), which supplies the header, menu and footer */
+html.embed body{background:#fff;min-height:0}
+html.embed .top{position:static;border:0;padding:0 0 16px;background:transparent}
+html.embed .top b,html.embed .top .hint{display:none}
+html.embed .stage{padding:28px 16px 36px;background:#ededed}
+/* controls: even spacing, one height (44px targets) */
+.top{gap:12px}
+.top button,.top a.dl,.top select{box-sizing:border-box;height:44px;display:inline-flex;align-items:center;justify-content:center}
+.top button{min-width:104px;gap:8px}
+.top .where{min-width:128px;text-align:center}
+.top select{width:340px;max-width:100%;margin-left:12px;padding:0 10px}
+html.embed{overflow:hidden}
+@media (max-width:700px){.top{gap:8px}.top button{min-width:0;padding:0 12px}.top .where{min-width:0;flex:1}.top select{flex:1 1 100%;order:5;width:auto;margin-left:0}.top a.dl{width:44px;padding:0;margin-left:0}}
 /* ---------- stage ---------- */
 .stage{display:flex;justify-content:center;align-items:flex-start;padding:28px 16px 48px;overflow:hidden}
 .book{position:relative;display:flex;perspective:2400px;transform-origin:top center}
@@ -161,6 +174,7 @@ tr:last-child td{border-bottom:0}
 }
 </style></head>
 <body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed");</script>
 <div class="top" role="group" aria-label="Booklet controls">
  <b>Booklet preview</b>
  <button type="button" id="prev" aria-label="Previous page">◀ Prev</button>
@@ -522,9 +536,12 @@ tr:last-child td{border-bottom:0}
  function build(){single=window.innerWidth<900;var keep=S?S[cur].filter(function(x){return x!=null})[0]:0;S=spreads();
   jump.innerHTML='';S.forEach(function(sp,k){var o=document.createElement('option');o.value=k;o.textContent=label(sp)+' · '+sp.filter(function(x){return x!=null}).map(function(x){return pages[x].dataset.t}).join(' / ');jump.appendChild(o)});
   cur=0;S.forEach(function(sp,k){if(sp.indexOf(keep)>-1)cur=k});render()}
- function fit(){var w=single?528:1056,avail=window.innerWidth-32,ah=window.innerHeight-document.querySelector('.top').offsetHeight-60;
+ var EMB=document.documentElement.classList.contains('embed');
+ function vh(){if(EMB){try{var P=window.parent,f=P.document.querySelector('.dicfoot'),fh=0;if(f&&P.getComputedStyle(f).position==='fixed')fh=f.getBoundingClientRect().height;return Math.max(360,P.innerHeight-fh-document.querySelector('.top').offsetHeight-64-48)}catch(e){}}return window.innerHeight-document.querySelector('.top').offsetHeight-60}
+ function size(){if(!EMB)return;try{var f=window.frameElement;if(f){var h=Math.ceil(document.querySelector('.top').offsetHeight+document.getElementById('stage').getBoundingClientRect().height+2);f.style.height=h+'px';f.setAttribute('scrolling','no')}}catch(e){}}
+ function fit(){var w=single?528:1056,avail=window.innerWidth-32,ah=vh();
   var sc=Math.min(1,avail/w,ah/816);if(single)sc=Math.min(1,avail/w);sc=Math.max(sc,.3);
-  book.style.transform='scale('+sc+')';book.style.width=w+'px';book.parentNode.style.height=(816*sc+76)+'px'}
+  book.style.transform='scale('+sc+')';book.style.width=w+'px';book.parentNode.style.height=(816*sc+(EMB?64:76))+'px';requestAnimationFrame(size)}
  function go(to){if(busy||to<0||to>=S.length||to===cur)return;
   var fwd=to>cur,reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(single||reduce){cur=to;render();return}
@@ -544,15 +561,19 @@ tr:last-child td{border-bottom:0}
    setTimeout(function(){f.remove();cur=to;render();busy=false},440)},430)}
  prev.onclick=function(){go(cur-1)};next.onclick=function(){go(cur+1)};
  jump.onchange=function(){var t=+jump.value;busy=false;cur=t;render()};
- document.addEventListener('keydown',function(e){if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+ function keys(e){var t=e.target&&e.target.tagName;if(t==='SELECT'||t==='INPUT'||t==='TEXTAREA')return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)}
+ document.addEventListener('keydown',keys);
+ if(EMB){try{window.parent.document.addEventListener('keydown',keys)}catch(e){}}
  book.addEventListener('click',function(e){var a=e.target.closest('[data-go]');if(a){e.preventDefault();var p=+a.dataset.go-1;S.forEach(function(sp,k){if(sp.indexOf(p)>-1){cur=k}});render();return}
   var r=book.getBoundingClientRect();if(e.clientX>r.left+r.width/2)go(cur+1);else go(cur-1)});
  var tx=null;book.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
  book.addEventListener('touchend',function(e){if(tx==null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(cur+(d<0?1:-1));tx=null});
  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var s=window.innerWidth<900;if(s!==single)build();else fit()},120)});
  var dl=document.getElementById('dl'),toast=document.getElementById('toast'),tt;
- if(/claude\.ai|claudeusercontent|claude\.site/.test(location.hostname)||location.protocol==='file:'||window.top!==window.self){dl.addEventListener('click',function(e){e.preventDefault();toast.textContent='Test mode: this would download Booklet_Guide.pdf (5.5 × 8.5 in, 20 pages)';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},3200)})}
+ if(/claude\.ai|claudeusercontent|claude\.site/.test(location.hostname)||location.protocol==='file:'){dl.addEventListener('click',function(e){e.preventDefault();toast.textContent='Test mode: this would download Booklet_Guide.pdf (5.5 × 8.5 in, 20 pages)';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},3200)})}
  build();
+ if(EMB){try{window.parent.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,120)})}catch(e){}}
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,600);setTimeout(fit,1600);
 })();
 </script>
 </body></html>
