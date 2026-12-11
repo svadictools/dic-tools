@@ -105,7 +105,7 @@ addEventListener("load",tick);setInterval(tick,700);
 .hubsw b{display:block;font-weight:800;font-size:28px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
 .hubsw small{display:block;margin-top:5px;font-size:13px;line-height:1.2;color:#555}
 .hubsw button[aria-pressed="true"]{background:#000;color:#fff}.hubsw button[aria-pressed="true"] small{color:#d0d0d0}
-.hubsw button:not([aria-pressed="true"]):hover{background:#000;color:#fff}.hubsw button:not([aria-pressed="true"]):hover small{color:#d0d0d0}
+@media(hover:hover){.hubsw:hover button{background:#fff;color:#000}.hubsw:hover button small{color:#555}.hubsw:hover button:hover{background:#000;color:#fff}.hubsw:hover button:hover small{color:#d0d0d0}}
 .hubsw .hlk{display:inline-block;vertical-align:-1px;margin-left:6px}@media(max-width:600px){.hubsw .hlk{width:16px;height:16px}}
 .hubsw button:focus-visible{outline:3px solid #000;outline-offset:3px;position:relative;z-index:1}
 html:not([data-hub="sf"]) #hubCards .g-sf{display:none}html[data-hub="sf"] #hubCards .g-st{display:none}
