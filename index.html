@@ -478,6 +478,8 @@ body{margin:0;color:#000}
 
   <div id="bview">
     <p class="bintro" style="margin:18px 0 18px;max-width:none;font:400 17px/1.5 'Instrument Sans',sans-serif;color:#333"><span class="dk">Choose a <b style="font-weight:700;color:#000">booking</b>, then pick your <b style="font-weight:700;color:#000">day and time</b>.</span><span class="mb" style="display:none">Scroll down and <b style="font-weight:700;color:#000">choose a booking</b>.</span></p>
+    <div class="bk-break" id="bkBreak" style="margin:0 0 20px;border:2px solid #000;border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font:400 16px/1.45 'Instrument Sans',sans-serif;color:#000"><b style="font:800 20px/1.1 'Archivo',sans-serif;font-stretch:72%;text-transform:uppercase;letter-spacing:.01em">Winter break</b><span>All workshops and studios are closed <b style="white-space:nowrap">Dec 23 – Jan 10</b>. Booking reopens <b style="white-space:nowrap">Monday, Jan 11</b>.</span></div>
+    <script id="bk-break-js">(function(){var n=document.getElementById("bkBreak");if(n&&new Date()>=new Date(2027,0,11))n.remove();})();</script>
     
     <div class="bkw"><div class="kind"><span style="border:1px solid #000;border-radius:999px;padding:2px 7px">5</span>Workshops &amp; Studio</div><div class="bk" id="bk" role="group" aria-label="Booking categories"></div></div>
     <p class="booking-help">If Google Booking does not open or shows no available times, please ask DIC Print Studio staff for help.</p>
